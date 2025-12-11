@@ -8,15 +8,11 @@ use Illuminate\Support\Carbon;
 
 class QueueController extends Controller
 {
-    // ===============================
-    // 1. LAYAR TV ANTRIAN
-    // ===============================
     public function display()
     {
-        return view('display'); // pastikan file display.blade.php ada
+        return view('display'); 
     }
 
-    // API untuk layar real-time
     public function getLatest()
     {
         return response()->json([
@@ -29,11 +25,6 @@ class QueueController extends Controller
                             ->get()
         ]);
     }
-
-
-    // ===============================
-    // 2. HALAMAN ADMIN UNTUK SEMUA ANTRIAN
-    // ===============================
     public function index()
 {
     return Antrian::orderBy('id')->get();
@@ -95,12 +86,6 @@ public function prev()
         'called' => $prev,
     ]);
 }
-
-
-
-    // ===============================
-    // 3. UPDATE STATUS (dipanggil / selesai / batal)
-    // ===============================
     public function updateStatus(Request $request, $id)
     {
         $queue = Queue::findOrFail($id);
@@ -110,10 +95,6 @@ public function prev()
         return back()->with('success', 'Status berhasil diperbarui');
     }
 
-
-    // ===============================
-    // 4. STORE DARI ADMIN (punyamu)
-    // ===============================
     public function storeFromAdmin(Request $request)
     {
         $request->validate([

@@ -29,7 +29,6 @@
 <body>
 
 <div class="container-fluid py-4">
-    <!-- Header -->
     <div class="d-flex justify-content-between align-items-center mb-4 bg-white rounded-3 shadow-sm p-3">
     <h4 class="mb-0 text-success">Panggilan Antrian</h4>
     <div class="d-flex align-items-center gap-3">
@@ -45,7 +44,7 @@
 </div>
 
 
-    <!-- Kartu Statistik -->
+
     <div class="row g-4 mb-5">
         <div class="col-md-3">
             <div class="card card-stat border-0 bg-warning text-dark">
@@ -85,7 +84,7 @@
         </div>
     </div>
 
-    <!-- Tombol Kontrol -->
+ 
     <div class="d-flex justify-content-center gap-5 my-5">
         <button class="btn btn-control btn-prev" onclick="prevAntrian()" title="Kembali">
             <i class="bi bi-skip-backward-fill"></i>
@@ -98,7 +97,7 @@
         </button>
     </div>
 
-    <!-- Tabel Antrian -->
+
     <div class="card shadow-lg border-0">
         <div class="card-header bg-success text-white">
             <h5 class="mb-0">Daftar Antrian Hari Ini</h5>
@@ -124,8 +123,6 @@
         </div>
     </div>
 </div>
-
-<!-- Modal Tambah Antrian -->
 <div class="modal fade" id="tambahAntrianModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow">
@@ -154,10 +151,7 @@
 </div>
 
 <script>
-// CSRF Token
 const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
-
-// Load data antrian realtime
 function loadAntrian() {
     fetch('/antrian-terkini?t=' + Date.now())
         .then(r => r.json())
@@ -197,8 +191,6 @@ function loadAntrian() {
             document.getElementById('sedangDipanggil').textContent = 'OFFLINE';
         });
 }
-
-// Tombol Next & Prev
 function nextAntrian() {
     fetch('/admin/call-next', {
         method: 'POST',
@@ -212,8 +204,6 @@ function prevAntrian() {
         headers: { 'X-CSRF-TOKEN': csrfToken }
     }).then(() => loadAntrian());
 }
-
-// Form Tambah Antrian
 document.addEventListener('DOMContentLoaded', function () {
 
     const formTambah = document.getElementById('formTambahAntrian');
@@ -237,13 +227,8 @@ document.addEventListener('DOMContentLoaded', function () {
         .then(res => {
             if (res.success) {
                 alert(`Antrian berhasil ditambahkan!\n\nNomor Antrian: ${res.nomor_antrian}\nNama: ${res.nama}`);
-
-                // Tutup modal
                 bootstrap.Modal.getInstance(document.getElementById('tambahAntrianModal')).hide();
-
-                // Reset form
                 this.reset();
-
                 loadAntrian();
             } else {
                 alert('Gagal menambah antrian!');
@@ -255,8 +240,6 @@ document.addEventListener('DOMContentLoaded', function () {
             submitBtn.disabled = false;
         });
     });
-
-    // Load awal + auto refresh
     loadAntrian();
     setInterval(loadAntrian, 2000);
 });

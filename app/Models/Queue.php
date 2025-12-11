@@ -3,12 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;   // BARIS INI YANG HILANG!!
+use Illuminate\Database\Eloquent\Factories\HasFactory; 
 
 class Queue extends Model
 {
-    use HasFactory;   // sekarang sudah bisa dipakai
-
+    use HasFactory;   
     protected $fillable = [
     'nomor_antrian',
     'nama',

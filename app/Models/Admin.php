@@ -19,13 +19,11 @@ class Admin extends Authenticatable
         'password', 'remember_token',
     ];
 
-    // PAKSA LARAVEL PAKAI EMAIL SEBAGAI USERNAME — INI YANG PALING PENTING!
     public function getAuthIdentifierName()
     {
         return 'email';
     }
 
-    // Optional (tambahan biar lebih aman)
     public function getAuthIdentifier()
     {
         return $this->email;

@@ -35,5 +35,4 @@
 
 <br>
 
-{{-- PAGINATION NEXT / PREV --}}
 {{ $queues->links() }}

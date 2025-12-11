@@ -10,16 +10,11 @@ class AdminController extends Controller
 {
     public function dashboard()
     {
-        return view('admin.dashboard'); // atau nama view kamu
+        return view('admin.dashboard'); 
     }
-
-    // TOMBOL NEXT — BERFUNGSI SEMPURNA
     public function callNext()
     {
-        // 1. Jika ada yang sedang dipanggil → ubah jadi selesai
         Queue::where('status', 'dipanggil')->update(['status' => 'selesai']);
-
-        // 2. Ambil antrian menunggu yang paling awal
         $next = Queue::where('status', 'menunggu')
                       ->orderBy('waktu_daftar', 'asc')
                       ->first();
@@ -33,8 +28,6 @@ class AdminController extends Controller
 
         return response()->json(['success' => true, 'message' => 'Antrian berikutnya dipanggil']);
     }
-
-    // TOMBOL PREV — BERFUNGSI SEMPURNA
     public function callPrev()
     {
         $current = Queue::where('status', 'dipanggil')->first();
@@ -48,13 +41,9 @@ class AdminController extends Controller
 
         return response()->json(['success' => true, 'message' => 'Kembali ke antrian sebelumnya']);
     }
-
-    // Optional: jika kamu juga ingin tombol panggil per ID
     public function callById($id)
     {
         $queue = Queue::findOrFail($id);
-
-        // Jika ada yang sedang dipanggil, selesaikan dulu
         Queue::where('status', 'dipanggil')->update(['status' => 'selesai']);
 
         $queue->update([
